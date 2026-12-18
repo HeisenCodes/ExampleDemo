@@ -1,0 +1,30 @@
+<Window
+	x:Class="ExampleDemo.Views.MainWindowView"
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+	xmlns:design="using:ExampleDemo.Design"
+	xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+	xmlns:vm="using:ExampleDemo.ViewModels"
+	Title="MainWindowView"
+	Icon="/Assets/avalonia-logo.ico"
+	d:DesignHeight="450"
+	d:DesignWidth="800"
+	x:DataType="vm:MainWindowViewModel"
+	mc:Ignorable="d">
+
+	<Design.DataContext>
+		<x:Static Member="design:DesignData.MainWindowViewModel" />
+	</Design.DataContext>
+	
+	<Grid RowDefinitions="*,Auto" ColumnDefinitions="*,*">
+		<ListBox Grid.Row="0" Grid.Column="0" ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}" DisplayMemberBinding="{Binding Count}" />
+		<StackPanel Grid.Row="1" Grid.Column="0" Orientation="Horizontal">
+			<Button Content="Add Item" Command="{Binding AddItemCommand}" />
+			<Button Content="Remove Item" Command="{Binding RemoveItemCommand}" />
+		</StackPanel>
+
+		<TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding TotalCountSum, StringFormat='Totat Count Sum = {0}'}"/>
+	</Grid>
+
+</Window>
